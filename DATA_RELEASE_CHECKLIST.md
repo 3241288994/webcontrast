@@ -1,7 +1,6 @@
 # Separate website launch from dataset release
 
-The website can launch with fictional illustrations and frozen aggregate results.
-Do not turn on a full-data download link until the following work is complete.
+This planning checklist predates the separate v1.0.0 releases. For current availability, see the [release guide](https://3241288994.github.io/webcontrast/guide.html#release). The website repository hosts neither the dataset archive nor training inputs.
 
 ## Data publication
 
@@ -25,4 +24,4 @@ Do not turn on a full-data download link until the following work is complete.
 
 The included `assemble_local.py` only performs the final hash-checked join. It
 does not claim to regenerate simplified observations from upstream raw HTML.
-The website correctly marks these resources as preparing until verified.
+Use the reconstruction script in the separate WebContrast archive for v1.0.0.

@@ -4,8 +4,9 @@
   "pages": 500,
   "websites": 130,
   "github_url": "https://github.com/3241288994/webcontrast",
-  "dataset_url": "",
-  "paper_url": "",
+  "dataset_url": "https://guide.20030313.xyz/research/datasets/webcontrast/",
+  "paper_url": "https://openreview.net/forum?id=ITXqY4fCHu",
   "contact_url": "",
-  "release_status": "Website preview. The annotation download and public evaluation package are being prepared."
+  "release_status": "WebContrast v1.0.0 and the PreAct research code are available as separate releases.",
+  "code_url": "https://github.com/3241288994/PreAct"
 }

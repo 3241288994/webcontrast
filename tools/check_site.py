@@ -69,7 +69,7 @@ def audit():
             if parsed.fragment and target in pages and unquote(parsed.fragment) not in pages[target].ids:
                 errors.append(path.name + ': missing fragment: ' + link)
     config = json.loads((DOCS/'config.json').read_text(encoding='utf-8'))
-    for key in ('github_url','paper_url','dataset_url','contact_url'):
+    for key in ('github_url','code_url','paper_url','dataset_url','contact_url'):
         value = config.get(key, '')
         if value and (urlparse(value).scheme != 'https' or urlparse(value).username):
             errors.append('Unsafe config URL: ' + key)

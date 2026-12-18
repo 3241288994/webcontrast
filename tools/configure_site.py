@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--github-repo', help='Actual owner/repository, e.g. your-account/webcontrast')
+    parser.add_argument('--code-url', help='Research code repository')
     parser.add_argument('--dataset-url')
     parser.add_argument('--paper-url')
     parser.add_argument('--release-status')
@@ -21,7 +22,7 @@ def main():
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+', args.github_repo):
             parser.error('Use an actual owner/repository, without a URL or placeholder brackets.')
         config['github_url'] = 'https://github.com/' + args.github_repo
-    for key in ('dataset_url', 'paper_url'):
+    for key in ('code_url', 'dataset_url', 'paper_url'):
         value = getattr(args, key)
         if value is not None:
             parsed = urlparse(value)

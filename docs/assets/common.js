@@ -10,13 +10,6 @@ export const configReady = fetch(new URL('../config.json', import.meta.url))
       if (validExternal(value)) { link.href = value; link.target = '_blank'; link.rel = 'noopener noreferrer'; }
     });
     document.querySelectorAll('[data-release-status]').forEach(node => { node.textContent = config.release_status; });
-    if (validExternal(config.paper_url)) {
-      document.querySelectorAll('[data-paper-status]').forEach(node => {
-        const link = document.createElement('a'); link.href = config.paper_url;
-        link.textContent = 'Read the paper on arXiv ↗'; link.rel = 'noopener noreferrer'; link.target = '_blank';
-        node.replaceChildren(link);
-      });
-    }
     return config;
   }).catch(error => { console.warn(error.message); return {}; });
 

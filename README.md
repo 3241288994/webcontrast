@@ -5,6 +5,7 @@ for goal-directed action judgment and explanation robustness.
 
 - Website: https://3241288994.github.io/webcontrast/
 - Website repository: https://github.com/3241288994/webcontrast
+- [PreAct research code](https://github.com/3241288994/PreAct) · [WebContrast v1.0.0 dataset](https://guide.20030313.xyz/research/datasets/webcontrast/) · [ICLR 2027 paper](https://openreview.net/forum?id=ITXqY4fCHu)
 
 GitHub Pages publishes the `main` branch's `docs/` directory.
 
@@ -17,10 +18,9 @@ GitHub Pages publishes the `main` branch's `docs/` directory.
 - Data access, metric definitions, provenance, and release-status documentation.
 - Small, portable tools for annotation-layer export and hash-checked local assembly.
 
-**This is the website release, not the complete research-code or dataset release.**
-It contains no manuscript PDF, raw upstream pages, original screenshots, model
-weights, credentials, or full benchmark annotation file. The paper will be linked
-after it is posted to arXiv. The original experimental code package is unchanged.
+The website, research code and dataset are published separately. This repository
+contains the website and its supporting tools. See the [PreAct replay guide](https://github.com/3241288994/PreAct/blob/v1.0.0/README.md#replay-webcontrast)
+to reproduce the scores on CPU with the separate WebContrast download.
 
 ## Preview
 
@@ -67,18 +67,17 @@ or GitHub Actions workflow is required. Never put local benchmark records inside
 Official setup guide:
 https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
-## Update public links later
+## Update public links
 
-Only set verified URLs, never invented paper IDs or guessed author names.
+Keep the website repository in `github_url` and the research implementation in
+`code_url`. Update the matching static links in the four HTML pages alongside
+`docs/config.json` so they work without JavaScript.
 
 ```bash
-python3 tools/configure_site.py --paper-url https://arxiv.org/abs/ACTUAL_ID
-python3 tools/configure_site.py --dataset-url https://huggingface.co/datasets/ACTUAL_OWNER/ACTUAL_DATASET
+python3 tools/configure_site.py --code-url https://github.com/3241288994/PreAct \
+  --paper-url 'https://openreview.net/forum?id=ITXqY4fCHu' \
+  --dataset-url https://guide.20030313.xyz/research/datasets/webcontrast/
 ```
-
-The strings above are examples to replace, not existing release links. After a data
-or code release, also revise the availability list and relevant text in
-`docs/guide.html`; changing a button alone is not enough.
 
 ## Results provenance
 
@@ -100,8 +99,8 @@ matched-interface base/release comparison.
 explicit field allowlist. It creates a **release candidate**, not a legal clearance.
 `assemble_local.py` combines those annotations with exact local observation text
 and refuses every hash mismatch. It is a final join step, **not a complete
-Mind2Web-to-WebContrast preprocessing pipeline**. The public raw-source pipeline
-must still be ported and checked for all 500 records before the data release.
+Mind2Web-to-WebContrast preprocessing pipeline**. For the full benchmark, use the page builder
+and verifier bundled in [WebContrast v1.0.0](https://guide.20030313.xyz/research/datasets/webcontrast/#evaluate).
 
 The browser displays all supplied page HTML as plain text. It never renders it as
 live HTML. Files are read in browser memory, not submitted to an upload endpoint.
